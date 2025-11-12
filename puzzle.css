@@ -1,0 +1,151 @@
+/* -------------------------------------------------
+   Random seed (changes on every page load)
+   ------------------------------------------------- */
+:root {
+    /* Random integer 0-40320 (8! permutations) */
+    --seed: calc( (random()*40320) );
+}
+
+/* -------------------------------------------------
+   Basic layout
+   ------------------------------------------------- */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family: system-ui, sans-serif;
+    background:#f4f7fa;
+    display:flex;
+    justify-content:center;
+    padding:2rem 1rem;
+}
+.container {
+    text-align:center;
+    max-width:380px;
+    background:#fff;
+    padding:1.5rem;
+    border-radius:12px;
+    box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+h1 { margin-bottom:.4rem; color:#2c3e50; }
+p { margin:1rem 0; color:#555; }
+
+/* -------------------------------------------------
+   Puzzle grid
+   ------------------------------------------------- */
+.puzzle {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 1.2rem;
+    aspect-ratio: 1;
+    background: #34495e;
+    padding: 6px;
+    border-radius: 8px;
+}
+
+/* -------------------------------------------------
+   Tiles (label) & hidden radios
+   ------------------------------------------------- */
+.puzzle input { display:none; }
+
+.puzzle .tile {
+    background:#3498db;
+    color:#fff;
+    font-weight:bold;
+    font-size:2rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:6px;
+    cursor:pointer;
+    user-select:none;
+    transition:background .2s, transform .15s;
+}
+.puzzle .tile:hover { background:#2980b9; }
+.puzzle .tile.empty { background:transparent; cursor:default; }
+
+/* -------------------------------------------------
+   Movement – only adjacent tiles can be clicked
+   ------------------------------------------------- */
+.puzzle input:checked ~ label { pointer-events:none; }   /* no self-click */
+
+/* empty is checked → show possible moves */
+#empty:checked ~ label { pointer-events:auto; }
+
+/* ---- adjacency rules (radio-button trick) ---- */
+#empty:checked ~ [for="t1"],
+#t1:checked ~ [for="t2"], #t1:checked ~ [for="t4"],
+#t2:checked ~ [for="t1"], #t2:checked ~ [for="t3"], #t2:checked ~ [for="t5"],
+#t3:checked ~ [for="t2"], #t3:checked ~ [for="t6"],
+#t4:checked ~ [for="t1"], #t4:checked ~ [for="t5"], #t4:checked ~ [for="t7"],
+#t5:checked ~ [for="t2"], #t5:checked ~ [for="t4"], #t5:checked ~ [for="t6"], #t5:checked ~ [for="t8"],
+#t6:checked ~ [for="t3"], #t6:checked ~ [for="t5"],
+#t7:checked ~ [for="t4"], #t7:checked ~ [for="t8"],
+#t8:checked ~ [for="t5"], #t8:checked ~ [for="t7"] { pointer-events:auto; }
+
+/* -------------------------------------------------
+   Visual order – map random seed → permutation
+   ------------------------------------------------- */
+.puzzle > * { order: 0; }               /* default */
+
+/* 8! = 40320 possible permutations → map seed to order */
+.puzzle .empty { order: calc( var(--seed) / 5040 ); }   /* 8th position */
+
+/* Helper: permutation index for each tile */
+.puzzle [data-num="1"] { order: calc( (var(--seed) / 5040)       ); }
+.puzzle [data-num="2"] { order: calc( (var(--seed) /  630) % 8   ); }
+.puzzle [data-num="3"] { order: calc( (var(--seed) /   90) % 7   ); }
+.puzzle [data-num="4"] { order: calc( (var(--seed) /   15) % 6   ); }
+.puzzle [data-num="5"] { order: calc( (var(--seed) /    3) % 5   ); }
+.puzzle [data-num="6"] { order: calc( (var(--seed) /    1) % 4   ); }
+.puzzle [data-num="7"] { order: calc( (var(--seed)  %  3)        ); }
+.puzzle [data-num="8"] { order: calc( (var(--seed)  %  1)        ); }
+
+/* -------------------------------------------------
+   Win detection (pure CSS)
+   ------------------------------------------------- */
+.puzzle.win .status { color:#27ae60; font-weight:bold; }
+
+/* All tiles in correct order + empty at end */
+.puzzle > [data-num="1"]:nth-child(2),
+.puzzle > [data-num="2"]:nth-child(3),
+.puzzle > [data-num="3"]:nth-child(4),
+.puzzle > [data-num="4"]:nth-child(5),
+.puzzle > [data-num="5"]:nth-child(6),
+.puzzle > [data-num="6"]:nth-child(7),
+.puzzle > [data-num="7"]:nth-child(8),
+.puzzle > [data-num="8"]:nth-child(9),
+.puzzle > .empty:nth-child(10) { order:0; }   /* force correct visual order */
+
+/* When the above selectors match → add .win class */
+.puzzle > .empty:nth-child(10) ~ .status::before {
+    content: "You Win!";
+    display:block;
+    margin-top:1rem;
+    font-weight:bold;
+    color:#27ae60;
+}
+
+/* -------------------------------------------------
+   Button
+   ------------------------------------------------- */
+button {
+    background:#27ae60;
+    color:#fff;
+    border:none;
+    padding:.7rem 1.4rem;
+    font-size:1rem;
+    border-radius:6px;
+    cursor:pointer;
+    transition:background .2s;
+}
+button:hover { background:#219150; }
+
+/* -------------------------------------------------
+   Responsive
+   ------------------------------------------------- */
+@media (max-width:420px){
+    .puzzle { max-width:280px; }
+    .tile { font-size:1.6rem; }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Sliding Puzzle (HTML+CSS only)</title>
+    <link rel="stylesheet" href="puzzle.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sliding Puzzle</h1>
+        <p>Click a tile next to the empty space to slide it.</p>
+
+        <div class="puzzle">
+            <!-- 8 tiles + 1 empty -->
+            <input type="radio" name="pos" id="empty" checked hidden>
+            <label for="empty" class="tile empty"></label>
+
+            <input type="radio" name="pos" id="t1" hidden>
+            <label for="t1" class="tile" data-num="1">1</label>
+
+            <input type="radio" name="pos" id="t2" hidden>
+            <label for="t2" class="tile" data-num="2">2</label>
+
+            <input type="radio" name="pos" id="t3" hidden>
+            <label for="t3" class="tile" data-num="3">3</label>
+
+            <input type="radio" name="pos" id="t4" hidden>
+            <label for="t4" class="tile" data-num="4">4</label>
+
+            <input type="radio" name="pos" id="t5" hidden>
+            <label for="t5" class="tile" data-num="5">5</label>
+
+            <input type="radio" name="pos" id="t6" hidden>
+            <label for="t6" class="tile" data-num="6">6</label>
+
+            <input type="radio" name="pos" id="t7" hidden>
+            <label for="t7" class="tile" data-num="7">7</label>
+
+            <input type="radio" name="pos" id="t8" hidden>
+            <label for="t8" class="tile" data-num="8">8</label>
+        </div>
+
+        <button onclick="location.reload()">New Random Puzzle</button>
+        <p class="status" id="status">Arrange 1-8 in order. Empty space belongs at bottom-right.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,243 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BASE STYLES */
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #0f0f0f;
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #00d4ff;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-links a,
+.cart-btn,
+.signin-btn {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-links a:hover,
+.cart-btn:hover {
+  color: #00d4ff;
+  transform: translateY(-2px);
+}
+
+.signin-btn {
+  background: linear-gradient(45deg, #00d4ff, #0099ff);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.signin-btn:hover {
+  box-shadow: 0 0 10px #00d4ff;
+}
+
+/* HERO SECTION */
+.hero {
+  background: linear-gradient(135deg, #1a1a2e, #0f3460);
+  text-align: center;
+  padding: 6rem 2rem;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color: #00d4ff;
+}
+
+.hero p {
+  color: #ccc;
+  margin: 1rem 0 2rem;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.8rem 2rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: linear-gradient(45deg, #00d4ff, #0099ff);
+  color: white;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 15px #00d4ff;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #00d4ff;
+  color: #00d4ff;
+}
+
+.btn-outline:hover {
+  background: rgba(0, 212, 255, 0.1);
+}
+
+/* OFFERS SECTION */
+.offers {
+  background: #1a1a2e;
+  padding: 4rem 2rem;
+  
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #00d4ff;
+}
+.offer-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+
+.offer-card {
+  background: linear-gradient(135deg, #16213e, #0f3460);
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: 0.3s;
+ 
+}
+
+.offer-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.offer-badge {
+  background: linear-gradient(45deg, #ff006e, #ff0055);
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.offer-btn {
+  background: linear-gradient(45deg, #ff006e, #ff0055);
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 20px;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.offer-btn:hover {
+  box-shadow: 0 0 10px rgba(255, 0, 86, 0.5);
+}
+
+/* GAMES SECTION */
+.games {
+  background: #0f0f0f;
+  padding: 4rem 2rem;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.game-card {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.game-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+.game-img {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.rating {
+  color: #ffc107;
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+}
+
+.price {
+  color: #00ff88;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+/* FOOTER */
+footer {
+  background: linear-gradient(135deg, #0f0f0f, #1a1a2e);
+  text-align: center;
+  padding: 2rem;
+  color: #aaa;
+  border-top: 1px solid rgba(0, 212, 255, 0.1);
+}
+
+
+/* RESPONSIVE
+@media (max-width: 768px) {
+  .hero h1,
+  .section-title {
+    font-size: 2rem;
+  }
+} */
+
